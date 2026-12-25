@@ -1,0 +1,19 @@
+{
+  "name": "christmas-town",
+  "description": "用 Three.js 制作的互动圣诞小镇，支持收集摆件、布置小镇和导出离线礼物。",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "node --test",
+    "build": "vite build && node tools/single.mjs",
+    "build:cadre": "node tools/build-cadre.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.182.0"
+  },
+  "devDependencies": { "vite": "^7.3.8" },
+  "engines": { "node": "^20.19.0 || >=22.12.0" }
+}

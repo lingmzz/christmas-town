@@ -1,49 +1,17 @@
-// 在下一行修改名字，留空 '' 就不署收件人。执行 npm run build 重新生成单页和部署版。
-export const recipient = ''
-export const friend = (globalThis.document?.querySelector?.('meta[name=recipient]')?.content ?? recipient).trim()
-export const saveId = 'snow-town-v3-' + (friend || 'anonymous')
-export const legacySaveId = friend ? 'snow-town-' + friend + '-v1' : null
-export const title = 'Merry Christmas'
-export const intro = friend?'送给 '+friend+' 的圣诞礼物':'送给你的圣诞礼物'
-export const townName = friend ? friend + ' 的圣诞小镇' : '圣诞小镇'
-export const gateLabel = '我的圣诞小镇'
-export const greetings = {
-  cat: '喵，' + (friend||'你') + '来啦！', rabbit: '来和我一起踩雪呀！',
-  tree: '许个愿吧，我替你保密。', machine: '小镇入口又来了新包裹！',
-  grove:'接住一小朵雪花吧！', cabin:'炉子上有热牛奶。', cottage:'来烤烤火吧。',
-  celebration: friend?'圣诞快乐，' + friend + '！':'圣诞快乐！', letterTitle: friend?'亲爱的 ' + friend + '，':'亲爱的朋友，',
-  signature: '一直站在你这边的朋友'
-}
+import {resolveGift,buildPreset} from './custom.js'
 
-// 每条依次是模型编号、图鉴名称、纸条标题、纸条内容和点击时的气泡。
-// 保留模型编号可自由修改或增减纸条。最后的星愿款会解锁庆典。
-export const gifts = [
-  ['milk','牛奶猫','发一张赖床许可证','今天可以在被窝里多待十分钟。小猫已经替你按掉了闹钟，理由是它还没睡够。','再睡五分钟嘛。'],
-  ['peach','蜜桃兔','好消息接收器','两只长耳朵，一只听你说话，一只替你收集好消息。有想说的事，随时都可以来找我。','听见你在想我了！'],
-  ['bakery','黄油面包房','一张甜品兑换券','凭这张纸条找我换一块喜欢的蛋糕。第一口、最后一口，还有最大那颗草莓，全都归你。','刚烤好，吹吹再吃。'],
-  ['cocoa','可可猫','给今天的你盖个章','你总能把很普通的一天讲得特别有趣。和你聊天，是我每天都很期待的一件小事。','盖章成功，优秀！'],
-  ['snowman','糯米雪人','申请暂停一小会儿','要是今天有点累，就和雪人并排站一会儿。它一整天什么也没做，还是很讨人喜欢。','我在练习发呆。'],
-  ['pudding','布丁小狗','一张奶茶兑换券','下次见面，奶茶我请。甜度你定，小料管够，散步的时候我们可以把近况慢慢聊完。','汪！奶茶外送到啦！'],
-  ['lemon','柚子兔','把小事讲给我听','路上遇到的猫，形状奇怪的云，刚出炉的面包。你分享的这些小事，让我也多过了半天好日子。','看，云朵像不像兔子？'],
-  ['mail','星星邮筒','寄往明年今天','希望那时的你打开这座小镇，会笑着想，原来去年偷偷许的愿望，真的实现了呀。','愿望已寄出！'],
-  ['grey','芝麻猫','分你一点猫的勇气','小猫第一次跳上窗台也犹豫了好久。想试的事就慢慢试，我会在旁边为你鼓掌。','跳上去啦！'],
-  ['cookie','曲奇小狗','今天也很想你','小狗一见到你就摇尾巴。要是我也有一条尾巴，估计早就藏不住见到你时的好心情了。','一起散步，好不好？'],
-  ['mint','薄荷兔','预约一次散步','想和你找个不用赶时间的下午，边走边聊，走到天色变成草莓牛奶那样的粉红色。','我带路，你跟上！'],
-  ['sled','糖果雪橇','一车份的偏爱','雪橇上装了好多礼物，绕了一大圈，又全都运到了你家。没办法，收件人只写了一个名字。','下一站，去你家！'],
-  ['windmill','风车花房','把心事交给风','把最近的烦恼说给风车听。每转一圈，它就帮你把烦恼吹远一点。','风来啦，呼噜噜。'],
-  ['carousel','星光旋转木马','游乐园通票','今天的快乐可以无限续杯。坐上最喜欢的那匹小马，转几圈都行，我在围栏边给你拍照。','下一圈一起坐！'],
-  ['market','热可可摊','热可可加棉花糖','第一口是巧克力，第二口是棉花糖，第三口是想约你出来玩的我。','加两颗棉花糖吧！'],
-  ['rink','企鹅溜冰场','摔跤也算跳舞','小企鹅刚学会在冰上转圈，还不会刹车。它说，没关系，先享受转圈的快乐。','给你表演一个转身！'],
-  ['train','糖果小火车','慢慢到站','这趟车不赶时间。路过好看的风景，我们可以随时停下来，等看够了再出发。','呜——请上车！'],
-  ['lamp','许愿路灯','晚归的路','把一点暖光装进口袋。下次天黑得太早，记得还有我可以陪你走一段。','我把路照亮了。'],
-  ['giftpile','缎带礼物堆','惊喜不用等节日','愿你在很普通的星期三，也收到刚好喜欢的东西，碰到刚好想见的人。','最上面那份是你的！'],
-  ['starlight','极光许愿球','你抽中了整片星空','悄悄告诉你，今天夜空的开关藏在这颗小小的水晶球里。准备好了吗？大家都在等你一起看礼花。','星星都为你点亮啦！']
-].map(([id,name,heading,text,say]) => ({id,name,heading,text,say}))
+// 修改 recipient 设置收件人，留空 '' 就不署名；执行 npm run build 重新生成单页和部署版。
+export const recipient=''
 
-// 一行是一段，可以增删。署名在上方 signature。
-export const letter = [
-  '写这封信的时候，我一直在想，如果能把冬天装进一个小盒子里，我想送你什么？',
-  '后来有了这棵会发光的树，有了等你回家的小屋，还有一群见到你就蹦蹦跳跳的小家伙。它们替我说一句平时有点不好意思说的话，能和你成为朋友，我真的很开心。',
-  '新的一年，愿你有很多值得期待的明天，也有随时可以停下来歇歇的地方。等我们下次见面，一起去吃点甜的吧。',
-  (friend?'圣诞快乐，' + friend + '。':'圣诞快乐！')+'下场雪也一起看吧！'
-]
+const buildDefault=friend=>buildPreset('christmas',friend)
+
+const resolved=resolveGift({
+  presetId:'christmas',
+  recipient,
+  savePrefix:'snow-town-v3-',
+  legacyPrefix:'snow-town-',
+  build:buildDefault
+})
+
+export const {friend,saveId,legacySaveId,title,intro,townName,gateLabel,greetings,gifts,letter,presetId,customSource}=resolved
+export const getDefaultGift=buildDefault

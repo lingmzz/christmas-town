@@ -8,7 +8,6 @@
     "dev": "vite",
     "test": "node --test",
     "build": "vite build && node tools/single.mjs",
-    "build:cadre": "node tools/build-cadre.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

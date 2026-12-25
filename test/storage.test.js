@@ -31,9 +31,9 @@ test('localStorage 被禁用时自动降级到 sessionStorage', () => {
 
 test('localStorage 和 sessionStorage 都被禁用时自动降级到 window.name，且多版本不串档', () => {
   const env = { localStorage: deniedStorage(), sessionStorage: deniedStorage(), window: { name: '' } }
-  assert.equal(saveProgress('cadre', { opened: true, items: [{ id: 'milk' }] }, env), 'window')
+  assert.equal(saveProgress('birthday', { opened: true, items: [{ id: 'milk' }] }, env), 'window')
   assert.equal(saveProgress('orig', { opened: false, items: [] }, env), 'window')
-  assert.deepEqual(loadProgress('cadre', env), { opened: true, items: [{ id: 'milk' }] })
+  assert.deepEqual(loadProgress('birthday', env), { opened: true, items: [{ id: 'milk' }] })
   assert.deepEqual(loadProgress('orig', env), { opened: false, items: [] })
 })
 

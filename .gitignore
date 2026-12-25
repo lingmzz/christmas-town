@@ -1,10 +1,8 @@
 # Dependencies and build outputs
 node_modules/
 dist/
-dist-cadre/
 /我的圣诞小镇.html
 /我的圣诞小镇-不署名.html
-/暖冬歇脚小镇.html
 /*.zip
 
 # Local development

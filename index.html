@@ -15,6 +15,7 @@
 <header>
   <button id="book" class="glass"><span data-icon="book"></span>图鉴</button>
   <div class="tools">
+    <button id="photo" class="glass" hidden></button>
     <button id="light" class="glass" hidden></button>
     <button id="sound" class="glass"></button>
   </div>
@@ -26,6 +27,7 @@
 <div id="bubble" role="status" hidden></div>
 <div id="info" role="status" hidden></div>
 <div id="camera" hidden>
+  <button id="ride" class="glass camera-ride" hidden></button>
   <button id="farther" class="glass" aria-label="缩小">−</button>
   <button id="recenter" class="glass" aria-label="恢复全景">全景</button>
   <button id="closer" class="glass" aria-label="放大">＋</button>
@@ -34,7 +36,7 @@
   <button id="action" class="primary" disabled>正在下雪…</button>
   <div id="tip"></div>
 </div>
-<dialog id="paper" aria-labelledby="panelTitle"></dialog>
+<dialog id="paper" closedby="any" aria-labelledby="panelTitle"></dialog>
 <noscript>请打开 JavaScript 来拆礼物。</noscript>
 <script type="module" src="/src/main.js"></script>
 </body></html>
